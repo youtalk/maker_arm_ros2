@@ -27,6 +27,10 @@ arm_controller:
     # so no velocity reaches the arm, and the daemon refuses any arm target more than 0.05 rad
     # from the last one and holds. Check this on the real arm in V3.
     allow_nonzero_velocity_at_trajectory_end: true
+    # A new goal starts from the last command, not from the measured position. The real arm
+    # holds a pose with a static error of up to 13 mrad. From the measured position, each
+    # goal start stepped the command by that error and kicked the joints that do not move.
+    interpolate_from_desired_state: true
 
 gripper_controller:
   ros__parameters:
